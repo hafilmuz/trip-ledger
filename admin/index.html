@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TripLedger – Trip Expense Manager</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- jsPDF & AutoTable for PDF Reports -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <!-- Supabase JavaScript Client v2 (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i data-lucide="wallet"></i></div>
+        <div class="brand-text">
+          <h1>TripLedger</h1>
+          <span>Admin Finance Panel</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item" data-view="dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</button>
+        <button class="nav-item" data-view="students"><i data-lucide="users"></i> Students</button>
+        <button class="nav-item" data-view="collect"><i data-lucide="arrow-down-left"></i> Collect Money</button>
+        <button class="nav-item" data-view="individual"><i data-lucide="receipt"></i> Individual Expense</button>
+        <button class="nav-item" data-view="bulk"><i data-lucide="layers"></i> Bulk Expense</button>
+        <button class="nav-item" data-view="transactions"><i data-lucide="list-ordered"></i> Transactions</button>
+        <button class="nav-item" data-view="reports"><i data-lucide="file-text"></i> Reports &amp; PDF</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="trip-chip" id="sidebarSettingsBtn">
+          <div class="trip-chip-info">
+            <strong id="sidebarTripName">Loading trip...</strong>
+            <span id="sidebarTripMeta">Supabase • INR (₹)</span>
+          </div>
+          <i data-lucide="settings" style="width:16px;height:16px;color:var(--text-muted)"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <div class="header-mobile-logo"><i data-lucide="wallet" style="width:18px;height:18px"></i></div>
+          <div class="header-title-wrap">
+            <div class="header-title" id="pageTitle">Dashboard</div>
+            <div class="header-subtitle" id="pageSubtitle">Connecting to Supabase...</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="headerRefreshBtn" title="Refresh Data" aria-label="Refresh Data">
+            <i data-lucide="refresh-cw" style="width:18px;height:18px"></i>
+          </button>
+          <button class="icon-btn" id="headerSettingsBtn" title="Trip Settings" aria-label="Trip Settings">
+            <i data-lucide="settings" style="width:19px;height:19px"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <main class="content-container" id="appView"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="bnav-item" data-view="dashboard">
+        <i data-lucide="layout-dashboard"></i>
+        <span>Home</span>
+      </button>
+      <button class="bnav-item" data-view="students">
+        <i data-lucide="users"></i>
+        <span>Students</span>
+      </button>
+      <button class="bnav-item" data-view="collect">
+        <i data-lucide="plus-circle"></i>
+        <span>Collect</span>
+      </button>
+      <button class="bnav-item" data-view="bulk">
+        <i data-lucide="layers"></i>
+        <span>Bulk</span>
+      </button>
+      <button class="bnav-item" id="moreMenuBtn">
+        <i data-lucide="menu"></i>
+        <span>More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reusable Modal Container -->
+  <div id="modalRoot"></div>
+
+  <!-- App Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
