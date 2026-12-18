@@ -2,200 +2,221 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>TripLedger – Student Portal</title>
-  <!-- Google Fonts: Inter -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wayanad – Ooty Study Tour 2027 · Imam Gazzali Academy</title>
+  <meta name="description" content="Imam Gazzali Academy Wayanad – Ooty study tour, Jan 28 – Feb 1, 2027. Plan, places, cost and your personal TripLedger account." />
+  <meta name="theme-color" content="#07281f" />
+  <meta property="og:title" content="Wayanad – Ooty Study Tour · Imam Gazzali Academy" />
+  <meta property="og:description" content="Journey plan, places, cost, and your personal trip account in one place." />
+  <link rel="icon" type="image/png" href="academy-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-  <!-- jsPDF & AutoTable for PDF Statements -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-  <!-- Supabase JavaScript Client v2 (CDN) -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="landing.css" />
 </head>
 <body>
 
-  <div class="portal-shell">
-   <!-- Top Header -->
-    <header class="portal-header">
-      <div class="brand">
-        <div class="academy-logo-wrap">
-          <img
-            src="academy-logo.png"
-            alt="Academy Logo"
-            class="academy-logo"
-          />
+  <!-- NAV -->
+  <div class="nav-shell">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="#top" aria-label="Imam Gazzali Academy">
+          <span class="logo-chip"><img src="academy-logo.png" alt="" /></span>
+          <span class="brand-t">
+            <strong>IMAM GAZZALI ACADEMY</strong>
+            <span data-ml="വയനാട് – ഊട്ടി പഠനയാത്ര 2027">Wayanad – Ooty Study Tour 2027</span>
+          </span>
+        </a>
+        <div class="nav-links">
+          <a href="#plan" data-ml="യാത്രാപദ്ധതി">Plan</a>
+          <a href="#places" data-ml="സ്ഥലങ്ങൾ">Places</a>
+          <a href="#cost" data-ml="ചെലവ്">Cost</a>
+          <a href="#notes" data-ml="കുറിപ്പുകൾ">Notes</a>
         </div>
-        <div class="brand-text">
-          <strong>TripLedger</strong>
-          <span id="headerTripName">Loading trip...</span>
-        </div>
-      </div>
-      <span class="portal-label">STUDENT PORTAL</span>
-    </header>
-
-    <!-- VIEW 1: WELCOME / STUDENT SEARCH SCREEN -->
-    <main id="searchView" class="landing-wrap animate-in">
-      <div class="hero-card">
-        <div class="hero-pill">
-          <i data-lucide="shield-check" style="width:14px;height:14px"></i>
-          Read-Only Account View
-        </div>
-
-        <h1 class="hero-title">Your Trip Account</h1>
-        <p class="hero-subtitle">Check your collections, expenses and remaining balance.</p>
-
-        <div id="configBanner" class="inline-alert error hidden">
-          <i data-lucide="alert-triangle" style="width:18px;height:18px;flex-shrink:0"></i>
-          <span id="configBannerText"></span>
-        </div>
-
-        <div class="search-group">
-          <i data-lucide="search" class="search-icon"></i>
-          <input
-            type="text"
-            id="studentSearchInput"
-            class="search-input"
-            placeholder="Search your name..."
-            autocomplete="off"
-            aria-label="Search your name"
-          />
-          <button type="button" id="clearSearchBtn" class="clear-btn hidden" aria-label="Clear search">
-            <i data-lucide="x" style="width:16px;height:16px"></i>
-          </button>
-
-          <div id="suggestionsBox" class="suggestions-box hidden"></div>
-        </div>
-
-        <button type="button" id="viewAccountBtn" class="btn-primary" disabled>
-          <span>View My Account</span>
-          <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
-        </button>
-
-        <p class="privacy-note">
-          <i data-lucide="info" style="width:13px;height:13px"></i>
-          Type your name and select it from the suggestions to load your account.
-        </p>
-      </div>
-    </main>
-
-    <!-- VIEW 2: STUDENT FINANCIAL DASHBOARD -->
-    <main id="accountView" class="hidden animate-in">
-      <div class="account-topbar">
-        <button type="button" id="changeStudentBtn" class="btn-secondary">
-          <i data-lucide="arrow-left" style="width:16px;height:16px"></i>
-          <span>Change Student</span>
-        </button>
-        <button type="button" id="refreshAccountBtn" class="icon-btn" title="Refresh account" aria-label="Refresh account">
-          <i data-lucide="refresh-cw" style="width:17px;height:17px"></i>
-        </button>
-      </div>
-
-      <!-- Loading State -->
-      <div id="accountLoading" class="state-card hidden">
-        <i data-lucide="loader-2" class="spin"></i>
-        <p>Loading your trip statement...</p>
-      </div>
-
-      <!-- Error State -->
-      <div id="accountError" class="state-card error hidden">
-        <i data-lucide="alert-circle"></i>
-        <p id="accountErrorText">Unable to load your transactions right now.</p>
-        <button type="button" id="retryAccountBtn" class="btn-secondary" style="margin-top:12px">
-          <i data-lucide="refresh-cw" style="width:15px;height:15px"></i> Retry
-        </button>
-      </div>
-
-      <!-- Loaded Dashboard Content -->
-      <div id="accountContent" class="hidden">
-        <div class="student-header">
-          <h2 id="acctStudentName">Student Name</h2>
-          <p id="acctTripSubtitle">Personal Trip Statement</p>
-        </div>
-
-        <!-- Main Balance Card -->
-        <div class="balance-card" id="balanceCard">
-          <div class="balance-label">Remaining Balance</div>
-          <div class="balance-amount" id="acctMainBalance">₹0</div>
-          <div class="balance-status" id="acctBalanceStatus">
-            <i data-lucide="check-circle-2" style="width:14px;height:14px"></i>
-            <span>Settled</span>
+        <div class="nav-r">
+          <div class="lang" role="group" aria-label="Language">
+            <button type="button" data-set-lang="en" class="on">EN</button>
+            <button type="button" data-set-lang="ml">മല</button>
           </div>
+          <a class="btn btn-primary" href="portal.html">
+            <span class="long" data-ml="എന്റെ അക്കൗണ്ട്">My Account</span>
+            <span class="short" data-ml="അക്കൗണ്ട്">Account</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
         </div>
-
-        <!-- 3 Summary Cards -->
-        <div class="summary-grid-3">
-          <div class="summary-card">
-            <span class="summary-label">Total Collected</span>
-            <div class="summary-value text-emerald" id="acctCollected">₹0</div>
-          </div>
-          <div class="summary-card">
-            <span class="summary-label">Total Expenses</span>
-            <div class="summary-value text-red" id="acctExpenses">₹0</div>
-          </div>
-          <div class="summary-card">
-            <span class="summary-label">Remaining Balance</span>
-            <div class="summary-value" id="acctRemainingSummary">₹0</div>
-          </div>
-        </div>
-
-        <!-- Payment Breakdown (UPI & Cash) -->
-        <div class="breakdown-card">
-          <div class="breakdown-title">Payment Breakdown</div>
-          <div class="breakdown-grid">
-            <div class="breakdown-item">
-              <div class="b-icon" style="background:var(--blue-50);color:var(--blue-600)">
-                <i data-lucide="smartphone" style="width:16px;height:16px"></i>
-              </div>
-              <div>
-                <span>UPI Collections</span>
-                <strong id="acctUPI">₹0</strong>
-              </div>
-            </div>
-            <div class="breakdown-item">
-              <div class="b-icon" style="background:var(--amber-50);color:var(--amber-600)">
-                <i data-lucide="banknote" style="width:16px;height:16px"></i>
-              </div>
-              <div>
-                <span>Cash Collections</span>
-                <strong id="acctCash">₹0</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Transaction History -->
-        <div class="section-head">
-          <h3>Transaction History</h3>
-          <span class="count-pill" id="txCountPill">0 items</span>
-        </div>
-
-        <div class="tx-card" id="txListContainer"></div>
-
-        <!-- Optional PDF Statement -->
-        <div class="statement-wrap">
-          <button type="button" id="downloadPdfBtn" class="btn-primary">
-            <i data-lucide="file-down" style="width:19px;height:19px"></i>
-            <span>Download My Statement</span>
-          </button>
-        </div>
-      </div>
-    </main>
-
-    <footer class="portal-footer">
-      TripLedger • Read-only public student portal
-    </footer>
+      </nav>
+    </div>
   </div>
 
-  <!-- Toast Container -->
-  <div id="toastRoot"></div>
+  <main id="top">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="wrap">
+        <span class="eyebrow rv"><i></i><span data-ml="സമസ്ത സെന്റിനറി സമ്മേളനം · സിയാറത്ത് യാത്ര">Samastha Centenary · Ziyarath Trip</span></span>
+        <h1 class="rv"><span class="grad" data-ml="വയനാട് – ഊട്ടി<br>പഠനയാത്ര">Wayanad – Ooty<br>Study Tour</span></h1>
+        <p class="sub rv" data-ml="മലനിരകളും തേയിലത്തോട്ടങ്ങളും ടോയ് ട്രെയിനും ഒരുമിച്ച്, 46 പേരുടെ ഒരു യാത്ര. ഇനി നിങ്ങളുടെ പെയ്മെന്റുകളും ബാക്കി തുകയും ഒറ്റ ടാപ്പിൽ അറിയാം.">Hills, tea gardens and a toy train — one trip for 46 of us. And now your payments and balance are one tap away.</p>
+        <p class="dates rv" data-ml="ജനുവരി 28 – ഫെബ്രുവരി 1, 2027 · കാഞ്ഞങ്ങാട്ടുനിന്ന്">Jan 28 – Feb 1, 2027 · from Kanhangad</p>
 
-  <!-- Application Script -->
-  <script src="script.js"></script>
+        <div class="hero-cta rv">
+          <a class="btn btn-primary" href="portal.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span data-ml="എന്റെ അക്കൗണ്ട് നോക്കാം">Check My Account</span>
+          </a>
+          <a class="btn btn-ghost" href="#plan"><span data-ml="യാത്രാപദ്ധതി കാണാം">View Journey Plan</span></a>
+        </div>
+
+        <div class="countdown rv" id="countdown" aria-live="off">
+          <div class="cd glass"><b id="cdD">--</b><span data-ml="ദിവസം">Days</span></div>
+          <div class="cd glass"><b id="cdH">--</b><span data-ml="മണിക്കൂർ">Hours</span></div>
+          <div class="cd glass"><b id="cdM">--</b><span data-ml="മിനിറ്റ്">Mins</span></div>
+          <div class="cd glass"><b id="cdS">--</b><span data-ml="സെക്കൻഡ്">Secs</span></div>
+        </div>
+        <p class="cd-note" id="cdNote" data-ml="ജനുവരി 28 രാത്രി 10:00-ന് പുറപ്പെടാൻ">until we leave · Jan 28, 10:00 PM</p>
+
+        <div class="stats">
+          <div class="stat glass k1 rv"><b>46</b><span data-ml="അംഗങ്ങൾ">Members</span></div>
+          <div class="stat glass k2 rv"><b>849<em class="u">KM</em></b><span data-ml="ആകെ യാത്രാദൂരം">Total distance</span><small data-ml="ഏകദേശം">approx.</small></div>
+          <div class="stat glass k3 rv"><b>5</b><span data-ml="ദിവസത്തെ യാത്ര">Days on the road</span></div>
+          <div class="stat glass k4 rv"><b>₹1,200</b><span data-ml="ഒരാൾക്ക്">Per head</span><small data-ml="ബസ് + റൂം">Bus + room</small></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PORTAL QUICK ACCESS -->
+    <section id="portal" style="padding-top:34px">
+      <div class="wrap">
+        <div class="portal-card glass rv">
+          <div>
+            <span class="eyebrow" style="color:var(--mint)"><i></i><span data-ml="സ്റ്റുഡന്റ് പോർട്ടൽ · TripLedger">Student Portal · TripLedger</span></span>
+            <h2 style="margin-top:16px" data-ml="നിങ്ങളുടെ ട്രിപ്പ് അക്കൗണ്ട് അറിയാം">Know your trip account</h2>
+            <p data-ml="പേര് സെർച്ച് ചെയ്താൽ നിങ്ങളുടെ പെയ്മെന്റുകളും ചെലവുകളും ബാക്കി തുകയും കാണാം. ഇത് വായിക്കാൻ മാത്രമുള്ള പോർട്ടലാണ്.">Search your name to see your payments, expenses and remaining balance. It is a read-only portal.</p>
+            <div class="pill-row">
+              <span class="pill" data-ml="പെയ്മെന്റുകൾ">Payments</span>
+              <span class="pill" data-ml="ചെലവുകൾ">Expenses</span>
+              <span class="pill" data-ml="ബാക്കി തുക">Remaining balance</span>
+              <span class="pill" data-ml="PDF സ്റ്റേറ്റ്മെന്റ്">PDF statement</span>
+            </div>
+          </div>
+          <form class="search-box" id="quickSearch" autocomplete="off">
+            <label class="sr" for="qName">Your name</label>
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="qName" type="text" placeholder="Search your name…" data-ml-ph="നിങ്ങളുടെ പേര് സെർച്ച് ചെയ്യൂ…" />
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <span data-ml="എന്റെ അക്കൗണ്ട് തുറക്കുക">Open my account</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="hint" data-ml="അടുത്ത പേജിൽ വരുന്ന നിർദ്ദേശങ്ങളിൽ നിന്ന് നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക.">Pick your name from the suggestions on the next page.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNEY PLAN -->
+    <section id="plan">
+      <div class="wrap">
+        <div class="sec-h rv">
+          <span class="tag" data-ml="യാത്രാപദ്ധതി">Journey plan</span>
+          <h2 data-ml="അഞ്ച് ദിവസം, മൂന്ന് ഇടങ്ങൾ">Five days, three destinations</h2>
+          <p data-ml="കാഞ്ഞങ്ങാട് → വയനാട് → ഊട്ടി → കുരിയാട് → കാഞ്ഞങ്ങാട്. സമയങ്ങൾ ഏകദേശമാണ്.">Kanhangad → Wayanad → Ooty → Kuriyad → Kanhangad. Times are approximate.</p>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- PLACES -->
+    <section id="places">
+      <div class="wrap">
+        <div class="sec-h rv">
+          <span class="tag" data-ml="സ്ഥലങ്ങൾ">Places</span>
+          <h2 data-ml="കാണാനുള്ള സ്ഥലങ്ങളും പ്രവേശന ഫീസും">Places we will visit & entry fees</h2>
+        </div>
+        <div class="tabs rv" role="tablist">
+          <button class="tab on" type="button" data-tab="wayanad" role="tab">Wayanad</button>
+          <button class="tab" type="button" data-tab="ooty" role="tab">Ooty</button>
+          <button class="tab" type="button" data-tab="coonoor" role="tab">Coonoor</button>
+        </div>
+        <div class="places" id="places-grid"></div>
+        <p class="fee-note" data-ml="പ്രവേശന ഫീസുകൾ ഏകദേശമാണ്; 2027 ജനുവരിയിൽ മാറാം.">Entry fees are approximate and may change in January 2027.</p>
+      </div>
+    </section>
+
+    <!-- COST -->
+    <section id="cost">
+      <div class="wrap">
+        <div class="sec-h rv">
+          <span class="tag" data-ml="ചെലവ്">Cost</span>
+          <h2 data-ml="എന്താണ് ₹1,200-ൽ ഉൾപ്പെടുന്നത്?">What does ₹1,200 cover?</h2>
+        </div>
+        <div class="cost">
+          <div class="cost-card glass rv">
+            <h3 data-ml="ഒരാൾക്ക് യാത്രാ ഫീസ്">Trip fee per head</h3>
+            <div class="big">₹1,200<small data-ml="ഏകദേശം">approx.</small></div>
+            <div class="chips">
+              <span class="chip ok">✓ <span data-ml="ബസ് വാടക">Bus rent</span></span>
+              <span class="chip ok">✓ <span data-ml="റൂം വാടക">Room rent</span></span>
+              <span class="chip no">✕ <span data-ml="പ്രവേശന ടിക്കറ്റ്">Entry tickets</span></span>
+              <span class="chip no">✕ <span data-ml="ഭക്ഷണം">Food</span></span>
+              <span class="chip no">✕ <span data-ml="മറ്റ് ടിക്കറ്റുകൾ">Other tickets</span></span>
+            </div>
+            <div class="rows">
+              <div class="row"><span data-ml="ബസ് വാടക (ആകെ)">Bus rent (total)</span><b>₹32,000</b></div>
+              <div class="row"><span data-ml="റൂം വാടക (ആകെ)">Room rent (total)</span><b>₹22,000</b></div>
+              <div class="row total"><span data-ml="46 പേർക്ക് ഒരാൾക്ക്">Per head for 46</span><b>≈ ₹1,174 → ₹1,200</b></div>
+            </div>
+          </div>
+          <div class="cost-card glass rv">
+            <h3 data-ml="ടിക്കറ്റുകൾ (ഉൾപ്പെടാത്തത്)">Tickets (not included)</h3>
+            <p style="color:var(--ink-2);font-size:14px" data-ml="ഏകദേശ കണക്ക്, ഒരാൾക്ക്:">Rough estimate per head:</p>
+            <div class="rows" id="ticketRows"></div>
+            <p class="cost-note" data-ml="ഭക്ഷണം, പാർക്കിങ്, മറ്റ് വിനോദങ്ങൾ ഇതിൽ ഉൾപ്പെട്ടിട്ടില്ല. ടോയ് ട്രെയിൻ ടിക്കറ്റ് ലഭ്യത അനുസരിച്ച്.">Food, parking and other activities are not included. Toy train tickets depend on availability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAY + NOTES -->
+    <section id="notes">
+      <div class="wrap">
+        <div class="two">
+          <div class="box glass rv">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg><span data-ml="ഊട്ടിയിലെ താമസം">Our stay in Ooty</span></h3>
+            <ul class="list">
+              <li><span><b>Pollidane Homestay</b>, Ooty</span></li>
+              <li data-ml="ജനുവരി 30 പുലർച്ചെ ഏകദേശം 5:00-ന് എത്തും; വൈകിട്ട് ഏകദേശം 6:00-ന് മടങ്ങിയെത്തി രാത്രി താമസം.">Arrive around 5:00 AM on Jan 30; back by about 6:00 PM for the night stay.</li>
+              <li data-ml="ജനുവരി 31 രാവിലെ 8:00-ന് പുറപ്പെടും.">Leave at 8:00 AM on Jan 31.</li>
+            </ul>
+          </div>
+          <div class="box glass rv">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span data-ml="പ്രധാന കുറിപ്പുകൾ">Good to know</span></h3>
+            <ul class="list">
+              <li data-ml="ഭക്ഷണം ഹോട്ടലുകളിൽ; ഓരോ ഹോട്ടലിലും 46 പേർക്ക് മുൻകൂട്ടി ഫോണിൽ ഓർഡർ നൽകണം.">Meals are at hotels; we order for all 46 in advance by phone at each stop.</li>
+              <li data-ml="849 KM മുൻകൂർ കണക്കാക്കിയ ഏകദേശ ദൂരമാണ്; യഥാർത്ഥ ദൂരം മാറാം.">849 KM is an estimated distance; the actual route may vary.</li>
+              <li data-ml="യാത്രാസമയങ്ങൾ ഏകദേശമാണ്. തുറക്കുന്ന സമയം ഫോണിൽ ഉറപ്പാക്കും.">Timings are approximate; opening hours are confirmed by phone.</li>
+              <li data-ml="Toy Train ടിക്കറ്റുകൾ ലഭ്യത അനുസരിച്ചായിരിക്കും.">Toy Train tickets depend on availability.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="final glass rv" style="margin-top:16px">
+          <h2 data-ml="നിങ്ങളുടെ കണക്ക് ഒരു നോട്ടത്തിൽ">Your account, at a glance</h2>
+          <p data-ml="പേര് സെർച്ച് ചെയ്യൂ, നിങ്ങളുടെ ബാക്കി തുക അറിയൂ.">Search your name and see exactly where you stand.</p>
+          <a class="btn btn-primary" href="portal.html"><span data-ml="പോർട്ടലിലേക്ക് പോകാം">Go to the portal</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span class="logo-chip"><img src="academy-logo.png" alt="Imam Gazzali Academy" /></span>
+      <p><strong>IMAM GAZZALI ACADEMY</strong></p>
+      <p>Wayanad – Ooty Study Tour 2027 · Conducted by KPA Design</p>
+    </div>
+  </footer>
+
+  <script src="landing.js"></script>
 </body>
 </html>

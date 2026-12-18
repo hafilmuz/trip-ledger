@@ -1,0 +1,143 @@
+/* =====================================================================
+   TripLedger portal — GLASS THEME (loads AFTER style.css, styling only)
+   Optional: add bg.jpg next to this file to use a real photo background.
+   ===================================================================== */
+:root {
+  --bg-page: #07281f;
+  --bg-card: rgba(255, 255, 255, 0.15);
+  --bg-subtle: rgba(255, 255, 255, 0.12);
+  --bg-muted: rgba(255, 255, 255, 0.14);
+  --border: rgba(255, 255, 255, 0.28);
+  --border-strong: rgba(255, 255, 255, 0.38);
+
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.86);
+  --text-muted: rgba(255, 255, 255, 0.68);
+
+  --emerald-50: rgba(140, 243, 198, 0.18);
+  --emerald-100: rgba(140, 243, 198, 0.28);
+  --blue-50: rgba(158, 208, 255, 0.2);
+  --blue-600: #b5dcff;
+  --amber-50: rgba(255, 219, 138, 0.2);
+  --amber-600: #ffdb8a;
+  --red-50: rgba(255, 150, 150, 0.16);
+  --red-100: rgba(255, 150, 150, 0.3);
+  --red-600: #ffb1b1;
+  --red-700: #ffc9c9;
+
+  --shadow-xs: 0 2px 6px rgba(2, 24, 17, 0.18);
+  --shadow-sm: 0 4px 14px rgba(2, 24, 17, 0.22);
+  --shadow-md: 0 22px 54px rgba(2, 24, 17, 0.38);
+}
+
+html, body {
+  font-family: 'Inter', 'Noto Sans Malayalam', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #07281f;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -2;
+  background:
+    linear-gradient(180deg, rgba(4, 36, 28, 0.4) 0%, rgba(4, 36, 28, 0.22) 40%, rgba(4, 30, 22, 0.58) 100%),
+    url('bg.jpg') center / cover no-repeat,
+    url('scene.svg') center / cover no-repeat;
+}
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(900px 480px at 90% -8%, rgba(255, 224, 150, 0.22), transparent 62%);
+}
+
+/* every glass surface */
+.hero-card, .summary-card, .breakdown-card, .tx-card, .state-card,
+.btn-secondary, .icon-btn, .portal-label, .count-pill, .academy-logo-wrap {
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+.hero-card, .summary-card, .breakdown-card, .tx-card, .state-card {
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  position: relative;
+}
+.hero-card { border-radius: 28px; background: rgba(255, 255, 255, 0.14); }
+.hero-card::before, .tx-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 38%);
+}
+
+/* header */
+.portal-header { padding-top: 20px; }
+a.brand { color: inherit; text-decoration: none; }
+.academy-logo-wrap { background: rgba(255, 255, 255, 0.92); border: 0; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); border-radius: 50%; }
+.brand-text strong { font-family: 'Outfit', 'Inter', sans-serif; }
+.portal-label { background: rgba(255, 255, 255, 0.14); color: #8cf3c6; border-color: rgba(255, 255, 255, 0.3); }
+.home-link {
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+  padding: 5px 12px; border-radius: 9999px; font-size: 12px; font-weight: 650;
+  background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3); color: #fff;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.home-link:hover { background: rgba(255, 255, 255, 0.24); }
+.header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+/* welcome card */
+.hero-pill { background: rgba(140, 243, 198, 0.16); color: #8cf3c6; border: 1px solid rgba(140, 243, 198, 0.35); }
+.hero-title { font-family: 'Outfit', 'Inter', sans-serif; font-weight: 800; text-shadow: 0 4px 24px rgba(2, 24, 17, 0.35); }
+.hero-subtitle { color: var(--text-secondary); }
+
+.search-input {
+  background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.32); color: #fff;
+}
+.search-input::placeholder { color: rgba(255, 255, 255, 0.66); }
+.search-input:focus { background: rgba(255, 255, 255, 0.22); border-color: #8cf3c6; box-shadow: 0 0 0 4px rgba(140, 243, 198, 0.2); }
+.search-icon { color: rgba(255, 255, 255, 0.7); }
+.clear-btn { color: rgba(255, 255, 255, 0.75); }
+.clear-btn:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+
+.suggestions-box {
+  background: rgba(7, 40, 31, 0.82); border-color: rgba(255, 255, 255, 0.3);
+  -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+}
+.suggestion-item { border-bottom-color: rgba(255, 255, 255, 0.12); color: #fff; }
+.suggestion-item:hover { background: rgba(140, 243, 198, 0.16); }
+.mini-avatar { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.no-match { color: rgba(255, 255, 255, 0.7); }
+
+/* buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #1fbf86, #0c8f63);
+  box-shadow: 0 12px 28px rgba(12, 143, 99, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  border-radius: 16px;
+}
+.btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #25cf93, #0f9d6f); }
+.btn-primary:disabled { opacity: 0.45; }
+.btn-secondary, .icon-btn { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+.btn-secondary:hover, .icon-btn:hover { background: rgba(255, 255, 255, 0.24); color: #fff; }
+
+/* dashboard */
+.student-header h2 { font-family: 'Outfit', 'Inter', sans-serif; }
+.student-header p { color: rgba(255, 255, 255, 0.72); }
+.balance-card {
+  background: linear-gradient(135deg, rgba(31, 191, 134, 0.78), rgba(8, 110, 78, 0.82));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  box-shadow: 0 20px 44px rgba(3, 60, 42, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.balance-card.negative { background: linear-gradient(135deg, rgba(235, 87, 87, 0.8), rgba(168, 36, 36, 0.85)); box-shadow: 0 20px 44px rgba(120, 20, 20, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.balance-card.zero { background: linear-gradient(135deg, rgba(71, 95, 119, 0.8), rgba(30, 41, 59, 0.85)); }
+.summary-label, .breakdown-title { color: rgba(255, 255, 255, 0.72); }
+.text-emerald { color: #8cf3c6; }
+.text-red { color: #ffb1b1; }
+.breakdown-item span, .tx-meta, .tx-date { color: rgba(255, 255, 255, 0.68); }
+.count-pill { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); color: rgba(255, 255, 255, 0.85); }
+.tx-row { border-bottom-color: rgba(255, 255, 255, 0.12); }
+.empty-box, .state-card { color: rgba(255, 255, 255, 0.78); }
+.state-card.error p { color: #ffc9c9; }
+.inline-alert.error { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+.portal-footer { color: rgba(255, 255, 255, 0.66); }
+.portal-footer a { color: #8cf3c6; text-decoration: none; font-weight: 600; }
+.toast { background: rgba(7, 40, 31, 0.92); border: 1px solid rgba(255, 255, 255, 0.25); }
+
+@media (prefers-reduced-motion: reduce) { .animate-in { animation: none; } }
