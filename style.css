@@ -707,3 +707,79 @@ align-items: center;
 gap: 8px;
 white-space: nowrap;
 }
+
+.portal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.academy-logo-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.academy-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-text strong,
+.brand-text span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.portal-label {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Tablets & Desktops */
+@media (min-width: 768px) {
+  .academy-logo-wrap {
+    width: 46px;
+    height: 46px;
+    padding: 5px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .academy-logo-wrap {
+    width: 34px;
+    height: 34px;
+    padding: 3px;
+  }
+
+  .portal-label {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+}
