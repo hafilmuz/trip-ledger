@@ -1,7 +1,7 @@
 /* =====================================================================
    IMAM GAZZALI ACADEMY — WAYANAD · OOTY STUDY TOUR  (glass landing page)
-   Background: put a photo named bg.jpg beside this file to replace the
-   built-in illustrated scene. Everything else adapts automatically.
+   Backgrounds: bg-mobile.jpg (portrait phones) and bg-desktop.jpg (landscape).
+   Replace either file to change the photo; scene.svg is only a fallback.
    ===================================================================== */
 :root {
   --glass: rgba(255, 255, 255, 0.13);
@@ -11,7 +11,7 @@
   --ink-2: rgba(255, 255, 255, 0.84);
   --ink-3: rgba(255, 255, 255, 0.64);
   --mint: #8cf3c6;
-  --gold: #ffdb8a;
+  --gold: #ffd54a;
   --lilac: #d9a9ee;
   --deep: #07281f;
   --r-lg: 28px;
@@ -33,20 +33,39 @@ body {
 }
 :lang(ml), [data-lang="ml"] body { line-height: 1.7; }
 
-/* fixed scenic background (works on iOS too) */
+/* fixed photo background — portrait photo on phones, wide photo on landscape screens */
 body::before {
   content: '';
   position: fixed; inset: 0; z-index: -2;
   background:
-    linear-gradient(180deg, rgba(4, 36, 28, 0.38) 0%, rgba(4, 36, 28, 0.2) 40%, rgba(4, 30, 22, 0.55) 100%),
-    url('bg.jpg') center / cover no-repeat,
+    linear-gradient(180deg, rgba(3, 30, 22, 0.52) 0%, rgba(3, 30, 22, 0.34) 38%, rgba(3, 28, 20, 0.66) 100%),
+    url('bg-mobile.jpg') center 30% / cover no-repeat,
     url('scene.svg') center / cover no-repeat;
+  transform-origin: 60% 35%;
+  animation: bgDrift 38s ease-in-out infinite alternate;
+  will-change: transform;
 }
+@media (orientation: landscape) and (min-width: 700px) {
+  body::before {
+    background:
+      linear-gradient(180deg, rgba(3, 30, 22, 0.5) 0%, rgba(3, 30, 22, 0.3) 40%, rgba(3, 28, 20, 0.64) 100%),
+      url('bg-desktop.jpg') center 40% / cover no-repeat,
+      url('scene.svg') center / cover no-repeat;
+  }
+}
+@keyframes bgDrift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.08) translate3d(-1.2%, -1%, 0); } }
+/* slow drifting mist + sunrise glow */
 body::after {
   content: '';
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(1200px 600px at 85% -10%, rgba(255, 224, 150, 0.22), transparent 60%);
+  position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(900px 480px at 88% -6%, rgba(255, 214, 120, 0.26), transparent 62%),
+    radial-gradient(700px 260px at 20% 78%, rgba(255, 255, 255, 0.14), transparent 70%),
+    radial-gradient(800px 300px at 80% 60%, rgba(255, 255, 255, 0.10), transparent 70%);
+  animation: mist 46s ease-in-out infinite alternate;
 }
+@keyframes mist { from { transform: translate3d(-3%, 0, 0); } to { transform: translate3d(3%, -2%, 0); } }
+@media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
 
 h1, h2, h3, .display { font-family: 'Outfit', 'Inter', 'Noto Sans Malayalam', sans-serif; letter-spacing: -0.02em; }
 a { color: inherit; text-decoration: none; }
@@ -139,7 +158,7 @@ img { max-width: 100%; display: block; }
 }
 .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
 .hero h1 {
-  margin: 22px auto 14px; font-size: clamp(40px, 8.4vw, 86px); line-height: 1.02; font-weight: 800;
+  margin: 22px auto 14px; font-size: clamp(34px, 6.6vw, 68px); line-height: 1.02; font-weight: 800;
   text-shadow: 0 6px 40px rgba(2, 24, 17, .45);
 }
 .hero h1 .grad { background: linear-gradient(95deg, #fff 10%, var(--gold) 60%, var(--mint)); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -282,3 +301,18 @@ section { padding: 56px 0 8px; }
   .eyebrow { letter-spacing: .08em; font-size: 11.5px; padding: 7px 13px; }
   .hero { padding-top: 40px; }
 }
+
+/* ---------- Safar Chalo brand ---------- */
+.safar { margin-bottom: 26px; }
+.safar-mark {
+  width: min(430px, 74vw); height: auto; margin: 0 auto;
+  filter: drop-shadow(0 8px 28px rgba(255, 196, 0, 0.38)) drop-shadow(0 2px 6px rgba(3, 30, 22, 0.45));
+}
+.tagline {
+  margin-top: 10px; font-family: 'Outfit', 'Inter', sans-serif; font-weight: 600;
+  font-size: clamp(15px, 2.8vw, 21px); letter-spacing: .24em; text-transform: uppercase;
+  color: var(--gold); text-shadow: 0 2px 16px rgba(3, 30, 22, 0.6);
+}
+.safar-foot { width: 150px; margin: 4px auto 0; filter: drop-shadow(0 4px 14px rgba(255, 196, 0, .3)); }
+.tagline-foot { margin: 4px 0 14px; font-family: 'Outfit', sans-serif; letter-spacing: .22em; text-transform: uppercase; font-size: 12px; color: var(--gold); }
+@media (max-width: 520px) { .tagline { letter-spacing: .16em; } }

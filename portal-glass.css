@@ -1,6 +1,6 @@
 /* =====================================================================
    TripLedger portal — GLASS THEME (loads AFTER style.css, styling only)
-   Optional: add bg.jpg next to this file to use a real photo background.
+   Backgrounds: bg-mobile.jpg / bg-desktop.jpg (shared with the landing page).
    ===================================================================== */
 :root {
   --bg-page: #07281f;
@@ -30,24 +30,45 @@
   --shadow-md: 0 22px 54px rgba(2, 24, 17, 0.38);
 }
 
-html, body {
+html { background: #07281f; }
+body {
   font-family: 'Inter', 'Noto Sans Malayalam', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: #07281f;
+  background: transparent; /* lets the fixed photo layer show through */
 }
 
+/* fixed photo background — portrait photo on phones, wide photo on landscape screens */
 body::before {
   content: '';
   position: fixed; inset: 0; z-index: -2;
   background:
-    linear-gradient(180deg, rgba(4, 36, 28, 0.4) 0%, rgba(4, 36, 28, 0.22) 40%, rgba(4, 30, 22, 0.58) 100%),
-    url('bg.jpg') center / cover no-repeat,
+    linear-gradient(180deg, rgba(3, 30, 22, 0.52) 0%, rgba(3, 30, 22, 0.34) 38%, rgba(3, 28, 20, 0.66) 100%),
+    url('bg-mobile.jpg') center 30% / cover no-repeat,
     url('scene.svg') center / cover no-repeat;
+  transform-origin: 60% 35%;
+  animation: bgDrift 38s ease-in-out infinite alternate;
+  will-change: transform;
 }
+@media (orientation: landscape) and (min-width: 700px) {
+  body::before {
+    background:
+      linear-gradient(180deg, rgba(3, 30, 22, 0.5) 0%, rgba(3, 30, 22, 0.3) 40%, rgba(3, 28, 20, 0.64) 100%),
+      url('bg-desktop.jpg') center 40% / cover no-repeat,
+      url('scene.svg') center / cover no-repeat;
+  }
+}
+@keyframes bgDrift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.08) translate3d(-1.2%, -1%, 0); } }
+/* slow drifting mist + sunrise glow */
 body::after {
   content: '';
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(900px 480px at 90% -8%, rgba(255, 224, 150, 0.22), transparent 62%);
+  position: fixed; inset: -10%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(900px 480px at 88% -6%, rgba(255, 214, 120, 0.26), transparent 62%),
+    radial-gradient(700px 260px at 20% 78%, rgba(255, 255, 255, 0.14), transparent 70%),
+    radial-gradient(800px 300px at 80% 60%, rgba(255, 255, 255, 0.10), transparent 70%);
+  animation: mist 46s ease-in-out infinite alternate;
 }
+@keyframes mist { from { transform: translate3d(-3%, 0, 0); } to { transform: translate3d(3%, -2%, 0); } }
+@media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
 
 /* every glass surface */
 .hero-card, .summary-card, .breakdown-card, .tx-card, .state-card,
@@ -141,3 +162,11 @@ a.brand { color: inherit; text-decoration: none; }
 .toast { background: rgba(7, 40, 31, 0.92); border: 1px solid rgba(255, 255, 255, 0.25); }
 
 @media (prefers-reduced-motion: reduce) { .animate-in { animation: none; } }
+
+/* Safar Chalo mark on the welcome card */
+.safar-top { text-align: center; margin: -4px 0 18px; }
+.safar-top img { width: min(210px, 62%); height: auto; margin: 0 auto; filter: drop-shadow(0 6px 20px rgba(255, 196, 0, 0.35)); }
+.safar-top p { margin-top: 6px; font-family: 'Outfit', 'Inter', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #ffd54a; }
+
+/* keep headings readable over bright parts of the photo */
+.student-header h2, .section-head h3, .student-header p { text-shadow: 0 2px 14px rgba(3, 30, 22, 0.65); }
